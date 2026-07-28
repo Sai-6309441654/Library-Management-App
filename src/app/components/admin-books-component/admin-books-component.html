@@ -1,0 +1,65 @@
+<div class="admin-container">
+  <header>
+    <h2>Book Shelf System (Admin Console)</h2>
+    <a routerLink="/dashboard" class="back-btn">← Back to Dashboard</a>
+  </header>
+
+  <!-- Add / Edit Form -->
+  <section class="form-section">
+    <h3>{{ editingBookId ? 'Modify Book Entry' : 'Add New Book to Collection' }}</h3>
+    <form (ngSubmit)="saveBook()">
+      <input type="text" [(ngModel)]="currentBook.title" name="title" placeholder="Book Title" required>
+      <input type="text" [(ngModel)]="currentBook.author" name="author" placeholder="Author Name" required>
+      <input type="text" [(ngModel)]="currentBook.isbn" name="isbn" placeholder="ISBN Code" required>
+      <label>
+        <input type="checkbox" [(ngModel)]="currentBook.available"  name="available">{{currentBook.available?'Available':'Unavailable'}}
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="save-btn">Commit Changes</button>
+        @if (editingBookId) {
+          <button type="button" (click)="resetForm()" class="cancel-btn">Cancel</button>
+        }
+      </div>
+    </form>
+  </section>
+
+  <!-- Inventory Table -->
+  <section class="table-section">
+    <h3>Current System Index</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>ISBN</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (book of books; track book.id) {
+          <tr>
+            <td>{{ book.id }}</td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.isbn }}</td>
+            <td>
+              <span [class]="book.available ? 'badge-in' : 'badge-out'">
+                {{ book.available ? 'In Stock' : 'Out of Stock' }}
+              </span>
+            </td>
+            <td>
+              <button (click)="editBook(book)" class="edit-btn">Edit</button>
+              <button (click)="deleteBook(book.id)" class="delete-btn">Delete</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="no-data">No books found in the inventory.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</div>

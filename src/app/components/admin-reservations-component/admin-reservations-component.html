@@ -1,0 +1,49 @@
+<div class="admin-container">
+  <header>
+    <h2>Global Reservation Logs (Admin Console)</h2>
+    <a routerLink="/dashboard" class="back-btn">← Back to Dashboard</a>
+  </header>
+
+  <section class="table-section">
+    <table>
+      <thead>
+        <tr>
+          <th>Reservation ID</th>
+          <th>User Identification</th>
+          <th>Book Asset ID</th>
+          <th>Issue Date</th>
+          <th>Contractual Return Date</th>
+          <th>Current Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (res of reservations; track res.id) {
+          <tr>
+            <td>#{{ res.id }}</td>
+            <td>User ID: {{ res.userid }}</td>
+            <td>Book ID: {{ res.bookid }}</td>
+            <td>{{ res.issueDate | date:'yyyy-MM-dd' }}</td>
+            <td>{{ res.returnDate | date:'yyyy-MM-dd' }}</td>
+            <td>
+              <span [class]="res.status === 'ACTIVE' ? 'status-active' : 'status-returned'">
+                {{ res.status }}
+              </span>
+            </td>
+            <td>
+              @if (res.status === 'ACTIVE') {
+                <button (click)="markAsReturned(res)" class="return-btn">
+                  Mark Book As Returned
+                </button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="no-data">No reservations found.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</div>

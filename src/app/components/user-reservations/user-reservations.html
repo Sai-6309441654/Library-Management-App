@@ -1,0 +1,40 @@
+<div class="user-container">
+  <header>
+    <h2>User Reservation Logs (User Console)</h2>
+    <a routerLink="/dashboard" href="/dashboard" class="back-btn">← Back to Dashboard</a>
+  </header>
+  <section class="table-section">
+    <table>
+      <thead>
+        <tr>
+          <th>Reservation ID</th>
+          <th>User Identification</th>
+          <th>Book Asset ID</th>
+          <th>Issue Date</th>
+          <th>Contractual Return Date</th>
+          <th>Current Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (res of reservations; track res.id) {
+          <tr>
+            <td>#{{ res.id }}</td>
+            <td>User ID: {{ res.userid }}</td>
+            <td>Book ID: {{ res.bookid }}</td>
+            <td>{{ res.issueDate | date:'yyyy-MM-dd' }}</td>
+            <td>{{ res.returnDate | date:'yyyy-MM-dd' }}</td>
+            <td>
+              <span [class]="res.status === 'ACTIVE' ? 'status-active' : 'status-returned'">
+                {{ res.status }}
+              </span>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="no-data">No reservations found.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</div>

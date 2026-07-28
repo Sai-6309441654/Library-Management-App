@@ -1,0 +1,55 @@
+<div class="dashboard-layout">
+  <nav>
+    <div class="company-logo">&#128214; LIBRARY PORTAL</div>
+    <span>Active Session: <strong>{{ username }}</strong> ({{ role }})</span>
+    <div class="nav-links">
+      <!-- ADMIN ONLY: Navigation Control Panel -->
+      @if (role === 'ADMIN') {
+        <a routerLink="/admin/books" class="admin-link">Manage Books</a>
+        <a routerLink="/admin/reservations" class="admin-link">Global Reservations</a>
+      }
+      @else if(role==='USER') 
+      {
+        <a routerLink="/user/reservations" class="user-link">User Reservations</a>
+      }
+      <button (click)="logout()">Sign Out</button>
+    </div>
+  </nav>
+  
+  <main>
+    <h3>Available Books Collection</h3>
+    <div class="book-grid">
+      <!-- Latest Angular Control Flow: @for block with mandatory track expression -->
+      @for (book of books; track book.id) {
+        <div class="book-card">
+          <h4>{{ book.title }}</h4>
+          <p>Author: {{ book.author }}</p>
+          <p>ISBN Reference: {{ book.isbn }}</p>
+          
+          <!-- Standard property binding for dynamic class application -->
+          <span [class]="book.available ? 'status-in' : 'status-out'">
+            {{ book.available ? 'Available' : 'Not Available' }}
+          </span>
+
+          <!-- USER ONLY: Standard library members can rent available assets -->
+          @if (role === 'USER') {
+            @if (book.available) {
+              <button (click)="requestReservation(book.id)"  class="rent-btn">Reserve Book:{{book.id}}</button>
+            } @else {
+              <button disabled class="disabled-btn">Unavailable</button>
+            }
+          }
+
+          <!-- ADMIN ONLY: Inline structural labels indicating direct control status -->
+          @if (role === 'ADMIN') {
+            <div class="admin-badge">Books In View Mode</div>
+          }
+        </div>
+      } @empty {
+        <!-- Optional but clean way to handle empty states in new Angular versions -->
+        <p class="no-books">No books are currently available in the collection.</p>
+      }
+    </div>
+
+  </main>
+</div>

@@ -1,0 +1,252 @@
+/* ==========================================================================
+   Dashboard Layout & Container
+   ========================================================================== */
+.dashboard-layout {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color: #333333;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================================================
+   Navigation Bar
+   ========================================================================== */
+.company-logo {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+nav span {
+  font-size: 0.95rem;
+  color: #4a5568;
+}
+
+nav strong {
+  color: #1a202c;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Base link styling */
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+/* Admin Specific Navigation Links */
+.admin-link {
+  color: #744210;
+  background-color: #fefcbf;
+  border: 1px solid #faf089;
+}
+
+.admin-link:hover {
+  background-color: #f6e05e;
+  color: #553c08;
+}
+
+.user-link
+{
+  color: #fafafb;
+  background-color: #160af1;
+  border: 1px solid #f9f9fa;
+}
+
+.user-link:hover
+{
+   background-color: #a3c2f4;
+  color: #080807;
+}
+/* Logout Button */
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button[click="logout()"], 
+.nav-links button {
+  background-color: #edf2f7;
+  color: #4a5568;
+  border: 1px solid #cbd5e0;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+button[click="logout()"]:hover,
+.nav-links button:hover {
+  background-color: #e2e8f0;
+  color: #2d3748;
+}
+
+/* ==========================================================================
+   Main Content Area
+   ========================================================================== */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+}
+
+main h3 {
+  font-size: 1.5rem;
+  color: #1a202c;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 0.75rem;
+}
+
+/* Responsive Grid for Book Cards */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.no-books {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #718096;
+  font-style: italic;
+  padding: 3rem;
+  background-color: #ffffff;
+  border: 2px dashed #e2e8f0;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   Book Cards
+   ========================================================================== */
+.book-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.book-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.book-card h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.15rem;
+  color: #2d3748;
+  line-height: 1.4;
+}
+
+.book-card p {
+  margin: 0 0 0.4rem 0;
+  font-size: 0.88rem;
+  color: #718096;
+}
+
+/* Distinctly style the ISBN for technical contrast */
+.book-card p:contains("ISBN"), 
+.book-card p {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Status Badges
+   ========================================================================== */
+.status-in, .status-out {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.status-in {
+  background-color: #c6f6d5;
+  color: #22543d;
+}
+
+.status-out {
+  background-color: #fed7d7;
+  color: #742a2a;
+}
+
+/* ==========================================================================
+   Action Elements (User vs Admin Actions)
+   ========================================================================== */
+/* Rent Button */
+.rent-btn {
+  margin-top: auto; /* Pushes the button to the bottom of the card */
+  background-color: #3182ce;
+  color: #ffffff;
+  border: none;
+  padding: 0.65rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+  width: 100%;
+}
+
+.rent-btn:hover {
+  background-color: #2b6cb0;
+}
+
+/* Disabled Button */
+.disabled-btn {
+  margin-top: auto;
+  background-color: #edf2f7;
+  color: #a0aec0;
+  border: 1px solid #e2e8f0;
+  padding: 0.65rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: not-allowed;
+  width: 100%;
+}
+
+/* Admin Control Indicator Badge */
+.admin-badge {
+  margin-top: auto;
+  text-align: center;
+  background-color: #feebc8;
+  color: #c05621;
+  border: 1px dashed #fbd38d;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.5rem;
+  border-radius: 6px;
+}
